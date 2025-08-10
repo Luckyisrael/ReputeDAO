@@ -1,0 +1,1488 @@
+{
+  "address": "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+  "metadata": {
+    "name": "repute_dao",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Advanced reputation management system for DAOs"
+  },
+  "instructions": [
+    {
+      "name": "add_reputation_category",
+      "discriminator": [
+        191,
+        89,
+        125,
+        49,
+        160,
+        98,
+        127,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "dao_config",
+          "writable": true
+        },
+        {
+          "name": "category",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  99,
+                  97,
+                  116,
+                  101,
+                  103,
+                  111,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u8"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "base_points",
+          "type": "u16"
+        },
+        {
+          "name": "multiplier",
+          "type": "u8"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "award_achievement",
+      "discriminator": [
+        75,
+        47,
+        156,
+        253,
+        124,
+        231,
+        84,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet"
+        }
+      ],
+      "args": [
+        {
+          "name": "achievement_id",
+          "type": "u8"
+        },
+        {
+          "name": "achievement_name",
+          "type": "string"
+        },
+        {
+          "name": "achievement_description",
+          "type": "string"
+        },
+        {
+          "name": "threshold",
+          "type": "u64"
+        },
+        {
+          "name": "bonus_points",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "ban_user",
+      "discriminator": [
+        70,
+        162,
+        28,
+        159,
+        7,
+        74,
+        189,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet"
+        }
+      ],
+      "args": [
+        {
+          "name": "ban_state",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "claim_reputation_rewards",
+      "discriminator": [
+        176,
+        81,
+        180,
+        142,
+        230,
+        72,
+        155,
+        116
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "voting_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  116,
+                  105,
+                  110,
+                  103,
+                  45,
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "voter"
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              },
+              {
+                "kind": "arg",
+                "path": "vote_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "voter"
+        }
+      ],
+      "args": [
+        {
+          "name": "_vote_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "emergency_pause",
+      "discriminator": [
+        21,
+        143,
+        27,
+        142,
+        200,
+        181,
+        210,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "dao_config",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "pause_state",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "import_reputation",
+      "discriminator": [
+        94,
+        52,
+        135,
+        156,
+        86,
+        253,
+        136,
+        139
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "external_dao"
+        }
+      ],
+      "args": [
+        {
+          "name": "verification_data",
+          "type": "string"
+        },
+        {
+          "name": "imported_score",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_dao",
+      "discriminator": [
+        128,
+        226,
+        96,
+        90,
+        39,
+        56,
+        24,
+        196
+      ],
+      "accounts": [
+        {
+          "name": "dao_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  97,
+                  111,
+                  45,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "initial_season",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  115,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  48,
+                  48,
+                  48,
+                  48,
+                  48,
+                  49
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "min_stake",
+          "type": "u64"
+        },
+        {
+          "name": "cooldown_period",
+          "type": "u32"
+        },
+        {
+          "name": "decay_rate",
+          "type": "u8"
+        },
+        {
+          "name": "season_duration",
+          "type": "u64"
+        },
+        {
+          "name": "max_daily_points",
+          "type": "u16"
+        },
+        {
+          "name": "streak_bonus_multiplier",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "initialize_user_profile",
+      "discriminator": [
+        192,
+        144,
+        204,
+        140,
+        113,
+        25,
+        59,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "remove_reputation_category",
+      "discriminator": [
+        131,
+        232,
+        222,
+        21,
+        250,
+        21,
+        145,
+        56
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "category",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  99,
+                  97,
+                  116,
+                  101,
+                  103,
+                  111,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "stake_reputation",
+      "discriminator": [
+        104,
+        250,
+        157,
+        87,
+        16,
+        190,
+        180,
+        238
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "start_new_season",
+      "discriminator": [
+        201,
+        136,
+        57,
+        129,
+        165,
+        35,
+        39,
+        172
+      ],
+      "accounts": [
+        {
+          "name": "dao_config",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "current_season",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  115,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "dao_config.current_season_id",
+                "account": "DAOConfig"
+              }
+            ]
+          }
+        },
+        {
+          "name": "new_season",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  115,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "new_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_id",
+          "type": "u16"
+        },
+        {
+          "name": "leaderboard",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "LeaderboardEntry"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_dao_config",
+      "discriminator": [
+        23,
+        231,
+        45,
+        34,
+        236,
+        138,
+        109,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "dao_config",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "min_stake",
+          "type": "u64"
+        },
+        {
+          "name": "cooldown_period",
+          "type": "u32"
+        },
+        {
+          "name": "decay_rate",
+          "type": "u8"
+        },
+        {
+          "name": "season_duration",
+          "type": "u64"
+        },
+        {
+          "name": "max_daily_points",
+          "type": "u16"
+        },
+        {
+          "name": "streak_bonus_multiplier",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "update_user_reputation",
+      "discriminator": [
+        35,
+        143,
+        129,
+        221,
+        237,
+        16,
+        179,
+        56
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "user_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "vote_user",
+      "discriminator": [
+        238,
+        145,
+        177,
+        48,
+        206,
+        221,
+        23,
+        117
+      ],
+      "accounts": [
+        {
+          "name": "dao_config"
+        },
+        {
+          "name": "voter",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "voter_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "voter"
+              }
+            ]
+          }
+        },
+        {
+          "name": "target_profile",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  45,
+                  112,
+                  114,
+                  111,
+                  102,
+                  105,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "target"
+              }
+            ]
+          }
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "category",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  99,
+                  97,
+                  116,
+                  101,
+                  103,
+                  111,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "category_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "voting_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  116,
+                  105,
+                  110,
+                  103,
+                  45,
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "voter"
+              },
+              {
+                "kind": "account",
+                "path": "target"
+              },
+              {
+                "kind": "arg",
+                "path": "vote_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "points",
+          "type": "i16"
+        },
+        {
+          "name": "stake_amount",
+          "type": "u64"
+        },
+        {
+          "name": "vote_id",
+          "type": "u64"
+        },
+        {
+          "name": "category_id",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "DAOConfig",
+      "discriminator": [
+        213,
+        84,
+        208,
+        52,
+        106,
+        144,
+        215,
+        198
+      ]
+    },
+    {
+      "name": "ReputationCategory",
+      "discriminator": [
+        193,
+        143,
+        232,
+        17,
+        84,
+        181,
+        177,
+        251
+      ]
+    },
+    {
+      "name": "Season",
+      "discriminator": [
+        76,
+        67,
+        93,
+        156,
+        180,
+        157,
+        248,
+        47
+      ]
+    },
+    {
+      "name": "UserProfile",
+      "discriminator": [
+        32,
+        37,
+        119,
+        205,
+        179,
+        180,
+        13,
+        194
+      ]
+    },
+    {
+      "name": "VotingRecord",
+      "discriminator": [
+        77,
+        198,
+        181,
+        220,
+        227,
+        129,
+        26,
+        198
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InsufficientStake",
+      "msg": "User doesn't have enough stake"
+    },
+    {
+      "code": 6001,
+      "name": "CooldownPeriod",
+      "msg": "User is in cooldown period"
+    },
+    {
+      "code": 6002,
+      "name": "Unauthorized",
+      "msg": "User is not authorized for this action"
+    },
+    {
+      "code": 6003,
+      "name": "CategoryNotFound",
+      "msg": "Reputation category not found"
+    },
+    {
+      "code": 6004,
+      "name": "SeasonNotActive",
+      "msg": "Season is not active"
+    },
+    {
+      "code": 6005,
+      "name": "AlreadyVoted",
+      "msg": "User already voted for this target in this period"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidVoteAmount",
+      "msg": "Vote amount is invalid"
+    },
+    {
+      "code": 6007,
+      "name": "DAOPaused",
+      "msg": "DAO operations are paused"
+    },
+    {
+      "code": 6008,
+      "name": "UserBanned",
+      "msg": "User is banned from the DAO"
+    },
+    {
+      "code": 6009,
+      "name": "MaxDailyPointsReached",
+      "msg": "Maximum daily points reached"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidVerificationData",
+      "msg": "Invalid verification data for reputation import"
+    },
+    {
+      "code": 6011,
+      "name": "AchievementAlreadyEarned",
+      "msg": "Achievement already earned"
+    },
+    {
+      "code": 6012,
+      "name": "ReputationNotStaked",
+      "msg": "No reputation staked to perform this action"
+    }
+  ],
+  "types": [
+    {
+      "name": "Achievement",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u8"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "threshold",
+            "type": "u64"
+          },
+          {
+            "name": "bonus_points",
+            "type": "u16"
+          },
+          {
+            "name": "is_earned",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CategoryScore",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "category_id",
+            "type": "u8"
+          },
+          {
+            "name": "score",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DAOConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "min_stake",
+            "type": "u64"
+          },
+          {
+            "name": "cooldown_period",
+            "type": "u32"
+          },
+          {
+            "name": "decay_rate",
+            "type": "u8"
+          },
+          {
+            "name": "season_duration",
+            "type": "u64"
+          },
+          {
+            "name": "is_paused",
+            "type": "bool"
+          },
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_daily_points",
+            "type": "u16"
+          },
+          {
+            "name": "streak_bonus_multiplier",
+            "type": "u8"
+          },
+          {
+            "name": "current_season_id",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LeaderboardEntry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_score",
+            "type": "i64"
+          },
+          {
+            "name": "rank",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReputationCategory",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u8"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "base_points",
+            "type": "u16"
+          },
+          {
+            "name": "multiplier",
+            "type": "u8"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Season",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u16"
+          },
+          {
+            "name": "start_time",
+            "type": "i64"
+          },
+          {
+            "name": "end_time",
+            "type": "i64"
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          },
+          {
+            "name": "leaderboard",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "LeaderboardEntry"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserProfile",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_reputation",
+            "type": "i64"
+          },
+          {
+            "name": "category_scores",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "CategoryScore"
+                }
+              }
+            }
+          },
+          {
+            "name": "current_streak",
+            "type": "u16"
+          },
+          {
+            "name": "last_activity",
+            "type": "i64"
+          },
+          {
+            "name": "achievements",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Achievement"
+                }
+              }
+            }
+          },
+          {
+            "name": "staked_reputation",
+            "type": "u64"
+          },
+          {
+            "name": "daily_points_used",
+            "type": "u16"
+          },
+          {
+            "name": "daily_points_reset",
+            "type": "i64"
+          },
+          {
+            "name": "is_banned",
+            "type": "bool"
+          },
+          {
+            "name": "vote_cooldown",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VotingRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "voter",
+            "type": "pubkey"
+          },
+          {
+            "name": "target",
+            "type": "pubkey"
+          },
+          {
+            "name": "category_id",
+            "type": "u8"
+          },
+          {
+            "name": "points",
+            "type": "i16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          },
+          {
+            "name": "stake_amount",
+            "type": "u64"
+          },
+          {
+            "name": "vote_id",
+            "type": "u64"
+          },
+          {
+            "name": "is_claimed",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}
